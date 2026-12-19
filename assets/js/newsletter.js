@@ -2,7 +2,6 @@ const signup = document.getElementById("signup-form");
 const email = signup.elements.Email;
 const submit = signup.querySelector("button");
 const statusLine = signup.querySelector('[role="status"]');
-
 const error = document.getElementById("email-error");
 
 // Keep native validation without JavaScript. Show one persistent error with it.
@@ -24,9 +23,10 @@ email.addEventListener("input", () => {
 
 signup.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (submit.disabled) return;
+  if (email.readOnly) return;
 
-  submit.disabled = true;
+  // Keep the submit button focused during the request.
+  submit.setAttribute("aria-disabled", "true");
   email.readOnly = true;
   statusLine.removeAttribute("data-error");
   statusLine.textContent = "Envoi en cours…";
@@ -48,6 +48,6 @@ signup.addEventListener("submit", async (event) => {
   } finally {
     clearTimeout(timeout);
     email.readOnly = false;
-    submit.disabled = false;
+    submit.removeAttribute("aria-disabled");
   }
 });

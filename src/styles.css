@@ -9,6 +9,7 @@
   color: var(--ink);
   background: var(--paper);
   font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
 }
 :focus-visible { outline: 3px solid #00676a; outline-offset: 4px; }
 ::selection { color: var(--ink); background: #ffcd8b; }
@@ -46,7 +47,7 @@ input { flex: 3 1 12rem; min-width: 0; border: 1.5px solid #816d5a; background: 
 input::placeholder { color: #705f53; }
 button { flex: 1 0 auto; justify-content: center; color: var(--paper); background: var(--chilli); }
 button:hover { background: #80280e; }
-button:disabled { cursor: wait; background: var(--ink); }
+button[aria-disabled=true] { cursor: wait; background: var(--ink); }
 form p { font-weight: 600; }
 form p:not(:empty) { margin-top: 1rem; }
 #email-error, [data-error] { color: #982015; }
@@ -69,7 +70,7 @@ section p { margin-top: .6rem; }
   picture img { aspect-ratio: 1.56; }
   .rays { width: 13%; top: -1%; }
   .heart { width: 23%; bottom: -7%; right: -6%; }
-  h1 { font-size: clamp(3.75rem, 17.8vw, 6.5rem); margin-block: 1.2rem; }
+  h1 { font-size: clamp(min(3.75rem, 32vw), 17.8vw, 6.5rem); margin-block: 1.2rem; }
   form { margin-top: 1.5rem; }
 }
 @media (max-width: 460px) {
