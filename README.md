@@ -1,11 +1,11 @@
 # Naya
 
-A static “Coming soon” page with a photograph and two newsletter signup layouts.
+A French newsletter signup page with a responsive photograph and one email field.
 The repository includes the compiled Tailwind stylesheet. You can preview the page without installing Node.js.
 
 ## Preview without submitting data
 
-**The French form posts to an external SheetMonkey endpoint.** Leave the form unsubmitted during a local preview.
+**The form posts to an external Sheet Monkey endpoint.** Leave it unsubmitted during a local preview.
 
 Run this command from the repository root with Python 3.
 
@@ -14,8 +14,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open [the local page](http://127.0.0.1:8000/).
-Check that the banner loads and the newsletter section has styles.
-Use Tab to reach both email fields. Resize the window to compare the two layouts.
+At a narrow width, check the banner, visible email label and privacy link.
+The page selects a WebP image for the available width. The original JPEG remains available as a fallback.
 
 ## Edit the design
 
@@ -33,9 +33,9 @@ Run `npm run dev` in a second terminal to watch for changes. The watcher only re
 
 ## Before collecting addresses
 
-- The French form sends the email and a timestamp instruction to [SheetMonkey](https://dashboard.sheetmonkey.io/). Verify the destination before use.
-- The English form points to `#`. Its email field has no name. It cannot register a subscriber.
-- The privacy link also points to `#`. Add a notice that explains how you use the address.
+1. Confirm the form action in [index.html](index.html) belongs to the intended [Sheet Monkey](https://sheetmonkey.io/integrations/how-to-submit-javascript-forms-to-google-sheets) account. Check who can access the destination Google Sheet.
+2. Review the privacy notice. Confirm the newsletter reply address accepts unsubscribe and deletion requests. Update the notice if the process changes.
+3. Intercept the form request with a mock and use a synthetic address. Check that the request includes one `Email` field and one `Created` timestamp instruction.
+4. Delay the response and try to submit twice. Expect a single request. Simulate an error and retry. The [signup script](assets/js/newsletter.js) retains the address until a successful response.
 
-Choose one signup flow. Test it with a controlled destination and synthetic data before publishing.
-The original project notes mention [Netlify](https://app.netlify.com/) for previews and [HTML form to Google Sheet](https://github.com/levinunnink/html-form-to-google-sheet) as a reference.
+The browser limits connections and form submissions to the Sheet Monkey API. Update the content security policy in [index.html](index.html) if the provider changes.

@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i ./src/styles.css -o ./assets/css/main.css",
+    "build": "tailwindcss -i ./src/styles.css -o ./assets/css/main.css --minify",
     "dev": "npm run build -- --watch"
   },
   "devDependencies": {
