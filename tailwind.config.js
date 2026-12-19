@@ -57,8 +57,6 @@ module.exports = {
     },
     variants: {},
     plugins: [],
-    purge: {
-      content: ['./index.html', './assets/js/**/*.js'],
-    },
+    content: ['./index.html', './assets/js/**/*.js'],
   };
   
