@@ -14,7 +14,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open [the local page](http://127.0.0.1:8000/).
-At a narrow width, check the banner, visible email label and privacy link.
+At a narrow width, check the photograph, visible email label and privacy link.
+With external requests blocked, leave the email field blank or type an invalid address.
+The error stays on screen and focus returns to the field. Editing the address clears the message.
 The page selects a WebP image for the available width. The original JPEG remains available as a fallback.
 
 ## Edit the design

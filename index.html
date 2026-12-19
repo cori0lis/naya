@@ -5,46 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.sheetmonkey.io; form-action https://api.sheetmonkey.io; base-uri 'none'; object-src 'none'">
-    <title>Naya · Lettre d’information</title>
+    <title>La lettre de Naya · Inscription</title>
+    <link rel="icon" href="assets/img/patte.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#fff7e8">
     <meta name="description" content="Inscrivez-vous pour connaître la date de lancement de Naya et suivre ses actualités.">
     <link rel="stylesheet" href="assets/css/main.css">
     <script defer src="assets/js/newsletter.js"></script>
   </head>
-  <body class="bg-stone-50 text-stone-900">
-    <main class="mx-auto grid grid-cols-1 min-h-screen max-w-7xl items-center gap-8 p-5 sm:p-10 lg:grid-cols-2 lg:gap-16">
-      <picture class="min-w-0">
-        <source type="image/webp" srcset="assets/img/naya-480.webp 480w, assets/img/naya-800.webp 800w, assets/img/naya-1280.webp 1280w"
-                sizes="(min-width: 1280px) 568px, (min-width: 1024px) 45vw, 100vw">
-        <img src="assets/img/chien-voiture.jpeg" width="3369" height="4492" fetchpriority="high"
-             class="h-52 w-full rounded-3xl object-cover sm:h-80 lg:h-auto" alt="Un chien à la fenêtre d’une voiture" aria-describedby="slogan">
-      </picture>
-      <span class="sr-only" id="slogan" lang="en">Naya, when you care.</span>
+  <body>
+    <main>
+      <div class="scene">
+        <picture>
+          <source type="image/webp" srcset="assets/img/naya-480.webp 480w, assets/img/naya-800.webp 800w, assets/img/naya-1280.webp 1280w"
+                  sizes="(min-width: 1280px) 555px, (min-width: 900px) 43vw, (min-width: 700px) 604px, 88vw">
+          <img src="assets/img/chien-voiture.jpeg" width="3369" height="4492" fetchpriority="high"
+               alt="Un chien à la fenêtre d’une voiture, les oreilles au vent" aria-describedby="slogan">
+        </picture>
+        <span class="sr-only" id="slogan" lang="en">Naya, when you care.</span>
+        <svg class="rays" viewBox="0 0 120 112" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true">
+          <path d="M22 17q16 17 30 39M88 8l-1 34M6 80l29 10"/>
+        </svg>
+        <svg class="heart" viewBox="0 0 160 148" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true">
+          <path d="M45 134C6 89 9 32 30 22s37 5 40 34C100 9 146 16 145 50c-1 32-52 60-110 75"/>
+        </svg>
+      </div>
+      <div class="letter">
+        <p class="eyebrow"><img alt="" src="assets/img/patte.svg" width="28" height="28"> La lettre de Naya</p>
+        <h1>En route<br>avec <em>Naya.</em></h1>
+        <p class="intro">Recevez la date de lancement de Naya et suivez nos actualités par e-mail.</p>
 
-      <div class="mx-auto w-full min-w-0 max-w-lg">
-        <p class="font-semibold uppercase tracking-widest text-primary-800">Bientôt en ligne</p>
-        <h1 class="mt-2 text-7xl font-bold tracking-tight sm:text-8xl">Naya</h1>
-        <p class="mt-5 text-xl leading-relaxed">Recevez la date de lancement de Naya et nos prochaines actualités par e-mail.</p>
-
-        <form id="signup-form" action="https://api.sheetmonkey.io/form/rVj73nvHNQnVkv9ZhpGGYi" method="post" class="mt-8">
-          <label for="email" class="block font-semibold">Votre adresse e-mail</label>
-          <div class="mt-2 flex flex-wrap gap-3">
+        <form id="signup-form" action="https://api.sheetmonkey.io/form/rVj73nvHNQnVkv9ZhpGGYi" method="post">
+          <label for="email">Votre adresse e-mail</label>
+          <div class="controls">
             <input id="email" type="email" name="Email" required maxlength="254" autocomplete="email"
-                   aria-describedby="privacy-summary" class="min-w-0 grow basis-52 rounded-xl border border-stone-500 px-4 py-3">
+                   autocapitalize="none" spellcheck="false" placeholder="vous@exemple.fr"
+                   aria-describedby="privacy-summary email-error">
             <input type="hidden" name="Created" value="x-sheetmonkey-current-date-time">
-            <button type="submit" class="grow rounded-xl bg-primary-800 px-6 py-3 font-semibold text-white hover:bg-primary-900 disabled:cursor-wait">
-              Je m’inscris
+            <button type="submit">Je m’inscris
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 12h19m-8-8 8 8-8 8"/>
+              </svg>
             </button>
           </div>
-          <p role="status" class="mt-2 min-h-6 font-semibold text-primary-900"></p>
+          <p id="email-error" role="alert"></p>
+          <p role="status" aria-atomic="true"></p>
         </form>
-        <p id="privacy-summary" class="mt-3 text-sm leading-6 text-stone-700">
-          Inscription via Sheet Monkey. <a class="font-semibold text-primary-800 underline" href="#confidentialite">Vos données et vos droits</a>
+        <p id="privacy-summary">
+          Inscription via Sheet Monkey. <a href="#confidentialite">Vos données et vos droits</a>
         </p>
-        <section id="confidentialite" tabindex="-1" class="mt-6 border-t border-stone-300 py-5 text-sm leading-6 text-stone-700">
-          <h2 class="mb-2 font-semibold text-stone-900">Confidentialité et désinscription</h2>
+        <section id="confidentialite" tabindex="-1">
+          <h2>Confidentialité et désinscription</h2>
           <p>Sheet Monkey transmet votre adresse et la date d’inscription à l’équipe Naya dans Google Sheets.
              L’équipe utilise ces données pour gérer la lettre d’information et vous l’envoyer.</p>
-          <p class="mt-2">Pour vous désinscrire ou demander la suppression de vos données, répondez à une lettre avec la mention « Désinscription ».</p>
+          <p>Pour vous désinscrire ou demander la suppression de vos données, répondez à une lettre avec la mention « Désinscription ».</p>
         </section>
       </div>
     </main>
