@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.sheetmonkey.io; form-action https://api.sheetmonkey.io; base-uri 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.sheetmonkey.io/form/rVj73nvHNQnVkv9ZhpGGYi; form-action https://api.sheetmonkey.io/form/rVj73nvHNQnVkv9ZhpGGYi; base-uri 'none'; object-src 'none'">
     <title>La lettre de Naya · Inscription</title>
     <link rel="icon" href="assets/img/patte.svg" type="image/svg+xml">
     <meta name="theme-color" content="#fff7e8">
@@ -16,6 +16,8 @@
     <main>
       <div class="scene">
         <picture>
+          <source type="image/avif" srcset="assets/img/naya-480.avif 480w, assets/img/naya-800.avif 800w, assets/img/naya-1280.avif 1280w"
+                  sizes="(min-width: 1280px) 555px, (min-width: 900px) 43vw, (min-width: 700px) 604px, 88vw">
           <source type="image/webp" srcset="assets/img/naya-480.webp 480w, assets/img/naya-800.webp 800w, assets/img/naya-1280.webp 1280w"
                   sizes="(min-width: 1280px) 555px, (min-width: 900px) 43vw, (min-width: 700px) 604px, 88vw">
           <img src="assets/img/chien-voiture.jpeg" width="3369" height="4492" fetchpriority="high"

@@ -17,7 +17,7 @@ Open [the local page](http://127.0.0.1:8000/).
 At a narrow width, check the photograph, visible email label and privacy link.
 With external requests blocked, leave the email field blank or type an invalid address.
 The error stays on screen and focus returns to the field. Editing the address clears the message.
-The page selects a WebP image for the available width. The original JPEG remains available as a fallback.
+The page selects a responsive AVIF or WebP image for the available width. The original JPEG remains available as a fallback.
 
 ## Edit the design
 
@@ -40,4 +40,5 @@ Run `npm run dev` in a second terminal to watch for changes. The watcher only re
 3. Intercept the form request with a mock and use a synthetic address. Check that the request includes one `Email` field and one `Created` timestamp instruction.
 4. Delay the response and try to submit twice. Expect a single request. Simulate an error and retry. The [signup script](assets/js/newsletter.js) retains the address until a successful response.
 
-The browser limits connections and form submissions to the Sheet Monkey API. Update the content security policy in [index.html](index.html) if the provider changes.
+The browser can read local files such as [robots.txt](robots.txt) from the same origin.
+The policy limits external requests and form submissions to the configured Sheet Monkey URL. If the submission URL changes, update the form action, `form-action` and `connect-src` in [index.html](index.html).
