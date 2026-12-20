@@ -1,4 +1,4 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./index.html', './assets/js/**/*.js'],
+  content: ['./lettre.html', './assets/js/**/*.js'],
 };

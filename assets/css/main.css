@@ -333,3 +333,8 @@ section p {
     width: 100%;
   }
 }
+
+.return {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}

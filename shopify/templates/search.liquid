@@ -1,0 +1,16 @@
+<section class="wrap collection">
+  <h1>Rechercher une friandise</h1>
+  <form role="search" action="{{ routes.search_url }}" method="get">
+    <input type="hidden" name="type" value="product">
+    <label for="recette">Nom de la recette</label>
+    <input type="search" id="recette" name="q" value="{{ search.terms | escape }}" required>
+    <button class="button">Rechercher</button>
+  </form>
+  {% if search.performed %}
+    <h2>Résultats</h2>
+    <div class="products">
+      {% for recipe in search.results %}{% render 'card', recipe: recipe %}{% endfor %}
+    </div>
+    <p class="no-recipes">Aucune recette trouvée. Essayez « poulet » ou « dinde ».</p>
+  {% endif %}
+</section>

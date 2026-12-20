@@ -1,0 +1,36 @@
+header,.heading,.ticket { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap }
+header { border-bottom:1px solid var(--line); font-weight:700; padding-block:1rem; height:auto }
+.heading { margin:2.5rem 0 1rem }
+h1 { font-size:clamp(2rem,4vw,4rem) }
+h2 { font-size:clamp(1.7rem,2.4vw,2.8rem) }
+#stock { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; margin-top:1.6rem }
+.stock { padding:1.1rem; border-radius:1rem; justify-content:flex-start; text-align:left; font-weight:700; gap:1rem }
+.stock .tile { width:32%; flex:none; background:#ffffff66; border-radius:.6rem; aspect-ratio:1 }
+.stock .pack { width:64%; filter:drop-shadow(1px 3px 4px #0002) }
+.stock b { font-size:1.55rem; display:block }
+.stock small { font-size:.9rem; text-decoration:underline; text-underline-offset:.25em }
+section { margin-block:2.6rem }
+select { padding:.65rem; margin-left:.3rem; background:var(--paper); color:inherit; border:1px solid; border-radius:.6rem; font:inherit; max-width:100% }
+.heading label { margin-top:0 }
+.ticket { padding-block:1.15rem; width:100%; text-align:left; border-bottom:1px solid var(--line) }
+.ticket span { flex:1 1 11rem }
+.ticket small { display:block; font-size:.9rem }
+.ticket strong { margin-right:.75rem }
+.ticket:hover,.stock:hover { text-decoration:underline }
+#summary { margin:1.5rem 0 .4rem }
+#message { color:var(--rust); font-weight:700 }
+address { padding-block:.8rem; font-style:normal }
+#cancel,#refund { color:var(--rust) }
+#carrier { width:100%; margin:.35rem 0 }
+#tracking-help { display:block; line-height:1.5 }
+@media print { #dispatch { display:none } }
+@media(max-width:600px) {
+  header span { order:3; width:100% }
+  .ticket { gap:.45rem 1rem }
+  .ticket span { flex-basis:60% }
+  .ticket span:nth-child(2) { order:3; flex-basis:100% }
+  .heading { margin-top:1.5rem }
+}
+
+.stock { background:var(--tint) }
+address { white-space:pre-line; overflow-wrap:anywhere }

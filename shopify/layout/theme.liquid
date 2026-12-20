@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title | escape }} · {{ shop.name | escape }}</title>
+  {% if page_description != blank %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  <link rel="canonical" href="{{ canonical_url | escape }}">
+  <link rel="icon" href="{{ 'patte.svg' | asset_url }}">
+  {% render 'fonts' %}
+  <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+  {{ content_for_header }}
+</head>
+<body>
+  <a class="skip" tabindex="0" href="#contenu">Aller au contenu</a>
+  <header class="wrap">
+    <a class="brand" href="{{ routes.root_url }}" aria-label="Naya, accueil"><img src="{{ 'naya.svg' | asset_url }}" width="103" height="50" alt="Naya"></a>
+    <nav aria-label="Navigation principale">
+      <a href="{{ routes.root_url }}#boutique">Nos friandises</a>
+      <a href="{{ routes.root_url }}#maison">La maison Naya</a>
+    </nav>
+    <a class="bag" href="{{ routes.cart_url }}">{% render 'bag' %}<span>Panier</span><b>{{ cart.item_count }}</b></a>
+  </header>
+  <main id="contenu" tabindex="-1">{{ content_for_layout }}</main>
+  <footer>
+    <div class="wrap">
+      <a href="{{ routes.root_url }}"><img src="{{ 'naya.svg' | asset_url }}" alt="Naya, accueil" width="93" height="45"></a>
+      {% for policy in shop.policies %}
+        {% if policy != blank %}<a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>{% endif %}
+      {% endfor %}
+    </div>
+  </footer>
+</body>
+</html>

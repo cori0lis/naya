@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Gestion des commandes · Naya</title>
+  <link rel="icon" href="/assets/img/patte.svg">
+  <link rel="stylesheet" href="/assets/css/shop.css">
+  <link rel="stylesheet" href="/assets/css/manage.css">
+  <script type="module" src="/assets/js/manage.mjs"></script>
+</head>
+<body>
+  <header class="wrap">
+    <img src="/assets/img/naya.svg" width="90" height="44" alt="Naya">
+    <span>Gestion locale · Test</span>
+    <button class="link" id="lock">Verrouiller</button>
+  </header>
+  <main class="wrap">
+    <div class="heading"><h1>Commandes et stock</h1><button class="button" id="reload">Actualiser</button></div>
+    <p class="hint">Simulation locale. Aucun paiement réel. Aucune expédition.</p>
+    <p role="status" id="message"></p>
+    <div id="board" hidden>
+      <section>
+        <h2>Stock disponible</h2>
+        <div id="stock"></div>
+      </section>
+      <section>
+        <div class="heading">
+          <h2>Commandes</h2>
+          <label>Afficher
+            <select id="filter">
+              <option value="">Tous les états</option>
+              <option value="ready">À préparer</option>
+              <option value="preparing">En préparation</option>
+              <option value="sent">Expédiées</option>
+              <option value="refunded">Remboursées</option>
+              <option value="cancelled">Annulées</option>
+              <option value="pending">En attente de paiement</option>
+            </select>
+          </label>
+        </div>
+        <p id="summary" role="status"></p>
+        <div id="list"></div>
+      </section>
+    </div>
+    <noscript>Activez JavaScript pour ouvrir la page de gestion.</noscript>
+  </main>
+  <dialog aria-labelledby="modal-title">
+    <div class="panel-top"><h2 id="modal-title" tabindex="-1"></h2>
+      <button aria-label="Fermer" id="close">×</button></div>
+    <div id="panel"></div>
+    <p role="alert" id="error"></p>
+  </dialog>
+</body>
+</html>

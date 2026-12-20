@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Boutique Naya",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "orders_open",
+        "label": "Afficher les boutons d’achat",
+        "default": false,
+        "info": "Ce réglage modifie le thème uniquement. Gérez la publication et les stocks dans Produits."
+      }
+    ]
+  }
+]

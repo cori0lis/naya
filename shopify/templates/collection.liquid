@@ -1,0 +1,5 @@
+<section class="wrap collection">
+  <h1>{{ collection.title | escape }}</h1>
+  <h2 class="sr">Nos friandises</h2>
+  {% render 'catalogue', recipes: collection.products %}
+</section>

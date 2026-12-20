@@ -1,0 +1,38 @@
+{% assign variant = product.selected_or_first_available_variant %}
+<section class="wrap detail">
+  {% render 'pack', recipe: product %}
+  <div class="about">
+    <a class="link" href="{{ routes.root_url }}#boutique">← Toutes les friandises</a>
+    <h1>{{ product.title | escape }}</h1>
+    {% if product.vendor == 'Naya' and product.handle == 'filet-de-poulet' or product.handle == 'filet-de-dinde' or product.handle == 'gesiers-de-dinde' or product.handle == 'foie-de-poulet' %}
+      {% if product.has_only_default_variant and variant.price > 0 %}
+        <p class="price">{{ variant.price | money_with_currency | escape }}</p>
+      {% endif %}
+      <div class="copy">{{ product.description }}</div>
+      {% assign maximum = nil %}
+      {% if variant.inventory_management and variant.inventory_policy == 'deny' %}
+        {% assign in_cart = cart | item_count_for_variant: variant.id %}
+        {% assign maximum = variant.inventory_quantity | minus: in_cart | at_least: 0 %}
+      {% endif %}
+      {% if settings.orders_open != true %}
+        <p class="closed">Les commandes en ligne sont fermées.</p>
+      {% elsif maximum == 0 and variant.available and product.has_only_default_variant and variant.price > 0 %}
+        <p class="closed">Toutes les boîtes disponibles sont déjà dans votre panier. <a class="link" href="{{ routes.cart_url }}">Voir mon panier</a></p>
+      {% elsif product.has_only_default_variant and variant.available and variant.price > 0 %}
+        {% form 'product', product %}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <div class="purchase">
+            <label for="quantity">Boîtes</label>
+            <input id="quantity" type="number" name="quantity" value="1" min="1"{% if maximum != nil %} max="{{ maximum }}"{% endif %} step="1" inputmode="numeric" required>
+            <button type="submit" class="button">Ajouter au panier {% render 'bag' %}</button>
+          </div>
+        {% endform %}
+      {% else %}
+        <p class="closed">Cette recette est indisponible.</p>
+      {% endif %}
+      {% render 'ingredients', recipe: product %}
+    {% else %}
+      <p class="closed">Cette recette est indisponible.</p>
+    {% endif %}
+  </div>
+</section>

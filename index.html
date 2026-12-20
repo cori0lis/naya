@@ -1,70 +1,109 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.sheetmonkey.io/form/rVj73nvHNQnVkv9ZhpGGYi; form-action https://api.sheetmonkey.io/form/rVj73nvHNQnVkv9ZhpGGYi; base-uri 'none'; object-src 'none'">
-    <title>La lettre de Naya · Inscription</title>
-    <link rel="icon" href="assets/img/patte.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#fff7e8">
-    <meta name="description" content="Inscrivez-vous pour connaître la date de lancement de Naya et suivre ses actualités.">
-    <link rel="stylesheet" href="assets/css/main.css">
-    <script defer src="assets/js/newsletter.js"></script>
-  </head>
-  <body>
-    <main>
-      <div class="scene">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9f1">
+  <meta name="robots" content="noindex">
+  <title>La boutique Naya · Friandises pour chiens et chats</title>
+  <meta name="description" content="Découvrez les quatre recettes de friandises lyophilisées Naya pour chiens et chats. Un seul ingrédient par boîte.">
+  <link rel="icon" href="/assets/img/patte.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/shop.css">
+  <script type="module" src="/assets/js/shop.mjs"></script>
+</head>
+<body>
+  <a href="#contenu" class="skip">Aller au contenu</a>
+  <div class="notice" role="region" aria-label="Conditions de la boutique">
+    <span>{{truck}} Livraison offerte dès {{threshold}}</span>
+    <span>Boutique test <i>·</i> Aucun débit</span>
+  </div>
+  <header class="wrap">
+    <button class="mobile" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">{{menu}}</button>
+    <a class="brand" href="/" aria-label="Naya, accueil"><img src="/assets/img/naya.svg" width="103" height="50" alt="Naya"></a>
+    <nav id="nav" aria-label="Navigation principale">
+      <a href="/#boutique">La boutique</a>
+      <a href="/#maison">La maison Naya</a>
+      <a href="/#questions">Questions fréquentes</a>
+    </nav>
+    <button class="bag" aria-haspopup="dialog" data-cart>{{bag}}<span>Panier</span><b id="count">0</b></button>
+  </header>
+  <main id="contenu">
+    <!--home-->
+    <section class="hero">
+      <div class="intro">
+        <p class="eyebrow">{{paw}} Pour chiens et chats</p>
+        <h1>Du bonheur<br>à <em>croquer.</em><svg aria-hidden="true" viewBox="0 0 80 74"><path d="m9 31 4-23m15 34 27-29M41 59l29-5"/></svg></h1>
+        <p class="lead">Des friandises lyophilisées avec un seul ingrédient. De la viande, et c’est tout.</p>
+        <a class="button" href="#boutique">Voir les friandises {{arrow}}</a>
+      </div>
+      <div class="hero-photo">
         <picture>
-          <source media="(max-width: 899px)" type="image/avif"
-                  srcset="assets/img/wide-480.avif 480w, assets/img/wide-720.avif 720w, assets/img/wide-960.avif 960w, assets/img/wide-1280.avif 1280w"
-                  sizes="min(86vw, 37rem)">
-          <source type="image/avif" srcset="assets/img/naya-480.avif 480w, assets/img/naya-800.avif 800w, assets/img/naya-1280.avif 1280w"
-                  sizes="(min-width: 1280px) 555px, (min-width: 900px) 43vw, (min-width: 700px) 604px, 88vw">
-          <source type="image/webp" srcset="assets/img/naya-480.webp 480w, assets/img/naya-800.webp 800w, assets/img/naya-1280.webp 1280w"
-                  sizes="(min-width: 1280px) 555px, (min-width: 900px) 43vw, (min-width: 700px) 604px, 88vw">
-          <img src="assets/img/chien-voiture.jpeg" width="3369" height="4492" fetchpriority="high"
-               alt="Un chien à la fenêtre d’une voiture, les oreilles au vent" aria-describedby="slogan">
+          <source type="image/avif" srcset="/assets/shop/duo-640.avif 640w, /assets/shop/duo-960.avif 960w, /assets/shop/duo-1280.avif 1280w" sizes="(max-width: 895px) 100vw, 53vw">
+          <img width="1280" height="960" src="/assets/shop/duo-960.webp" srcset="/assets/shop/duo-640.webp 640w, /assets/shop/duo-960.webp 960w, /assets/shop/duo-1280.webp 1280w" sizes="(max-width: 895px) 100vw, 53vw" fetchpriority="high" alt="Un chat tigré entre les boîtes de foie et de filet de poulet Naya">
         </picture>
-        <span class="sr-only" id="slogan" lang="en">Naya, when you care.</span>
-        <svg class="rays" viewBox="0 0 120 112" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true">
-          <path d="M22 17q16 17 30 39M88 8l-1 34M6 80l29 10"/>
-        </svg>
-        <svg class="heart" viewBox="0 0 160 148" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true">
-          <path d="M45 134C6 89 9 32 30 22s37 5 40 34C100 9 146 16 145 50c-1 32-52 60-110 75"/>
-        </svg>
+        {{stamp}}
       </div>
-      <div class="letter">
-        <p class="eyebrow"><img alt="" src="assets/img/patte.svg" width="28" height="28"> La lettre de Naya</p>
-        <h1>En route<br>avec <em>Naya.</em></h1>
-        <p class="intro">Recevez la date de lancement de Naya et suivez nos actualités par e-mail.</p>
-
-        <form id="signup-form" action="https://api.sheetmonkey.io/form/rVj73nvHNQnVkv9ZhpGGYi" method="post">
-          <label for="email">Votre adresse e-mail</label>
-          <div class="controls">
-            <input id="email" type="email" name="Email" required maxlength="254" autocomplete="email"
-                   autocapitalize="none" spellcheck="false" placeholder="vous@exemple.fr"
-                   aria-describedby="privacy-summary email-error">
-            <input type="hidden" name="Created" value="x-sheetmonkey-current-date-time">
-            <button type="submit">Je m’inscris
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M2 12h19m-8-8 8 8-8 8"/>
-              </svg>
-            </button>
-          </div>
-          <p id="email-error" role="alert"></p>
-          <p role="status" aria-atomic="true"></p>
-        </form>
-        <p id="privacy-summary">
-          Inscription via Sheet Monkey. <a href="#confidentialite">Vos données et vos droits</a>
-        </p>
-        <section id="confidentialite" tabindex="-1">
-          <h2>Confidentialité et désinscription</h2>
-          <p>Sheet Monkey transmet votre adresse et la date d’inscription à l’équipe Naya dans Google Sheets.
-             L’équipe utilise ces données pour gérer la lettre d’information et vous l’envoyer.</p>
-          <p>Pour vous désinscrire ou demander la suppression de vos données, répondez à une lettre avec la mention « Désinscription ».</p>
-        </section>
+    </section>
+    <!--/home-->
+    <section class="wrap collection" id="boutique">
+      <div class="section-top">
+        <h2>Nos friandises</h2>
+        <div class="filter" role="group" aria-label="Filtrer par animal">
+          <button data-filter="" aria-pressed="true">Tout</button>
+          <button data-filter="Chien" aria-pressed="false">{{Chien}} Chien</button>
+          <button data-filter="Chat" aria-pressed="false">{{Chat}} Chat</button>
+        </div>
       </div>
-    </main>
-  </body>
+      <p class="sr" id="results" role="status"></p>
+      <div class="products">{{products}}</div>
+      <noscript>Activez JavaScript pour utiliser le panier.</noscript>
+    </section>
+    <section class="story" id="maison">
+      <img src="/assets/shop/magasin-600.webp" srcset="/assets/shop/magasin-600.webp 600w, /assets/shop/magasin-960.webp 960w" sizes="(max-width:895px) 100vw, 45vw" width="600" height="800" loading="lazy" alt="Le présentoir violet de Naya en rayon">
+      <div>
+        <p class="eyebrow">{{paw}} La maison Naya</p>
+        <h2>Une boîte,<br><em>un ingrédient.</em></h2>
+        <p>Du filet de poulet pour le chat. Des gésiers de dinde pour le chien. Chez Naya, le nom sur la boîte donne la liste complète des ingrédients.</p>
+        <p>Le secret de ces petits morceaux légers ? La lyophilisation. On congèle la viande, puis on retire l’eau sous vide.</p>
+        <a class="link" href="/lettre.html">Découvrir la lettre de Naya {{arrow}}</a>
+      </div>
+    </section>
+    <section class="wrap questions" id="questions">
+      <h2>Vos questions</h2>
+      <div>
+        <details><summary>Quelle boîte choisir ?</summary><p>Le chat figure sur les boîtes verte et rose au poulet. Le chien figure sur les boîtes bleue et rouge à la dinde. Chaque fiche précise la composition.</p></details>
+        <details><summary>Combien coûte la livraison ?</summary><p>Le tarif de démonstration est de {{fee}} en France métropolitaine. La livraison est offerte à partir de {{threshold}} de produits. Aucun colis ne part pendant le test.</p></details>
+        <details><summary>Puis-je passer une vraie commande ?</summary><p>La boutique fonctionne en mode test. Les prix et les stocks sont fictifs. Vous pouvez essayer le panier et suivre une commande sans débit ni expédition.</p></details>
+        <details><summary>Où vont mes données ?</summary><p>Utilisez des coordonnées fictives. Les commandes de test restent sur le serveur local. Ce navigateur conserve votre panier et vos références de suivi. {{privacy}} La lettre de Naya ne collecte aucune adresse en mode test.</p>
+        <button class="link" id="forget">Effacer mon panier et mes suivis sur cet appareil</button><p role="status" id="forgot"></p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="/"><img src="/assets/img/naya.svg" alt="Naya" width="90" height="44"></a>
+    <a href="/lettre.html">La lettre de Naya</a><a href="/#questions">Livraison et données</a>
+    <button data-history>Mes commandes</button>
+    <a href="https://www.instagram.com/naya.friandises/" rel="noreferrer">@naya.friandises ↗</a>
+  </div></footer>
+  <dialog id="drawer" aria-labelledby="modal-title">
+    <div class="panel-top"><h2 tabindex="-1" id="modal-title">Mon panier</h2><button aria-label="Fermer" data-close>{{close}}</button></div>
+    <div id="panel"></div>
+    <p id="error" role="alert"></p>
+    <p id="announcement" class="sr" role="status"></p>
+  </dialog>
+  <template id="checkout">
+    <form id="shipping">
+      <p class="hint">Simulation sans débit ni expédition. Utilisez des coordonnées fictives. {{privacy}}</p>
+      <button type="button" class="link" id="sample">Remplir avec une adresse de test</button>
+      <label>Prénom et nom<input name="name" autocomplete="off" required maxlength="100" pattern=".*\S.*"></label>
+      <label>Adresse e-mail<input name="email" type="email" autocomplete="off" required maxlength="254" pattern=".+@.+\..+"></label>
+      <label>Numéro et rue<input name="street" autocomplete="off" required maxlength="100" pattern=".*\S.*"></label>
+      <div class="city"><label>Code postal<input name="postcode" inputmode="numeric" autocomplete="off" maxlength="5" required pattern="(0[1-9]|[1-8][0-9]|9[0-5])[0-9]{3}" title="Code postal de France métropolitaine"></label>
+      <label>Ville<input name="city" autocomplete="off" required maxlength="100" pattern=".*\S.*"></label></div>
+      <p class="region">{{truck}} France métropolitaine</p>
+      <button class="button">Vérifier ma commande {{arrow}}</button>
+      <button type="button" class="back link" data-cart>Retour au panier</button>
+    </form>
+  </template>
+</body>
 </html>

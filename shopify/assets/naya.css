@@ -1,0 +1,39 @@
+body { min-height:100vh; display:flex; flex-direction:column }
+main { flex:1 }
+main:focus { outline:none }
+.bag { min-height:44px }
+.paper { max-width:52rem; padding-block:4vw 6rem; margin-inline:auto; width:min(88%,52rem) }
+.paper h1, .collection h1 { font-size:clamp(2.6rem,6vw,4.7rem); margin-block:1.75rem }
+.closed { border-left:.23rem solid var(--rust); padding:.85rem 1rem; background:var(--cream); margin-block:1.5rem }
+.paper .button, .cart-total + p { margin-top:1rem }
+.copy a { text-decoration:underline }
+.copy p + p { margin-top:1rem }
+.products:has(article) + .no-recipes { display:none }
+.products strong { display:block; font-size:1.125rem; margin-block:.45rem }
+.purchase,.cart-total,.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.9rem; margin-top:1.35rem }
+.purchase { margin-bottom:2rem }
+.purchase input,.cart-row label { width:5.2rem }
+.purchase input { margin-top:0 }
+.cart-row { display:grid; grid-template-columns:6rem minmax(0,1fr) auto minmax(6rem,auto); gap:1.5rem; align-items:center; border-bottom:1px solid var(--line); padding-block:1rem }
+.cart-row .tag { display:none }
+.cart-row .pack { width:70%; transform:rotate(-4deg) }
+.cart-name { display:block; font-size:1.2rem; font-weight:700 }
+.cart-row .link { min-height:44px }
+.cart-row strong { text-align:end }
+.cart-total,.actions { justify-content:space-between }
+.cart-total { font-size:1.35rem }
+[role=search] { margin-bottom:2rem }
+[role=search] input { margin-bottom:1rem }
+@media (max-width:895px) {
+  header.wrap { grid-template-columns:1fr auto; height:auto; padding-top:.7rem }
+  header nav { display:flex; grid-area:2/1/3/3; position:static; width:100%; justify-content:space-between; padding:.3rem 0; gap:1rem; box-shadow:none }
+  header nav a { font-size:1rem }
+  header .bag { grid-area:1/2 }
+  header .bag span { position:static; clip-path:none; width:auto }
+}
+@media (max-width:620px) {
+  .cart-row { grid-template-columns:5rem minmax(0,1fr) auto; gap:.6rem }
+  .cart-row strong { grid-column:2/4 }
+  .actions { justify-content:center }
+  .actions .button { width:100%; margin-top:0 }
+}

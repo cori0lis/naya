@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+    <title>La lettre de Naya · Inscription</title>
+    <link rel="icon" href="assets/img/patte.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#fff7e8">
+    <meta name="description" content="Suivez les actualités de Naya par e-mail.">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script defer src="assets/js/newsletter.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="scene">
+        <picture>
+          <source media="(max-width: 899px)" type="image/avif"
+                  srcset="assets/img/wide-480.avif 480w, assets/img/wide-720.avif 720w, assets/img/wide-960.avif 960w, assets/img/wide-1280.avif 1280w"
+                  sizes="min(86vw, 37rem)">
+          <source type="image/avif" srcset="assets/img/naya-480.avif 480w, assets/img/naya-800.avif 800w, assets/img/naya-1280.avif 1280w"
+                  sizes="(min-width: 1280px) 555px, (min-width: 900px) 43vw, (min-width: 700px) 604px, 88vw">
+          <source media="(max-width: 899px)" type="image/webp"
+                  srcset="assets/img/wide-480.webp 480w, assets/img/wide-720.webp 720w, assets/img/wide-960.webp 960w, assets/img/wide-1280.webp 1280w"
+                  sizes="min(86vw, 37rem)">
+          <source type="image/webp" srcset="assets/img/naya-480.webp 480w, assets/img/naya-800.webp 800w, assets/img/naya-1280.webp 1280w"
+                  sizes="(min-width: 1280px) 555px, (min-width: 900px) 43vw, (min-width: 700px) 604px, 88vw">
+          <img src="assets/img/chien-voiture.jpeg" width="3369" height="4492" fetchpriority="high"
+               alt="Un chien à la fenêtre d’une voiture, les oreilles au vent" aria-describedby="slogan">
+        </picture>
+        <span class="sr-only" id="slogan" lang="en">Naya, when you care.</span>
+        <svg class="rays" viewBox="0 0 120 112" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true">
+          <path d="M22 17q16 17 30 39M88 8l-1 34M6 80l29 10"/>
+        </svg>
+        <svg class="heart" viewBox="0 0 160 148" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true">
+          <path d="M45 134C6 89 9 32 30 22s37 5 40 34C100 9 146 16 145 50c-1 32-52 60-110 75"/>
+        </svg>
+      </div>
+      <div class="letter">
+        <a class="return" href="/">← Retour à la boutique</a>
+        <p class="eyebrow"><img alt="" src="assets/img/patte.svg" width="28" height="28"> La lettre de Naya</p>
+        <h1>En route<br>avec <em>Naya.</em></h1>
+        <p class="intro">Suivez les actualités de Naya par e-mail.</p>
+
+        <form id="signup-form" action="#signup-form" method="post">
+          <label for="email">Votre adresse e-mail</label>
+          <div class="controls">
+            <input id="email" type="email" name="Email" required maxlength="254" autocomplete="email"
+                   autocapitalize="none" spellcheck="false" placeholder="vous@exemple.fr"
+                   aria-describedby="privacy-summary email-error">
+            <input type="hidden" name="Created" value="x-sheetmonkey-current-date-time">
+            <button disabled type="submit">Je m’inscris
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 12h19m-8-8 8 8-8 8"/>
+              </svg>
+            </button>
+          </div>
+          <p id="email-error" role="alert"></p>
+          <p role="status" aria-atomic="true"></p>
+        </form>
+        <p id="privacy-summary">
+          <strong>Mode test.</strong> Aucune adresse ne sera transmise ni enregistrée.
+        </p>
+        <noscript>Activez JavaScript pour tester le formulaire.</noscript>
+      </div>
+    </main>
+  </body>
+</html>

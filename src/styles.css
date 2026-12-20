@@ -84,3 +84,4 @@ section p { margin-top: .6rem; }
   .controls { flex-direction: column; }
   input { flex-basis: auto; width: 100%; }
 }
+.return { display: inline-block; margin-bottom: 1.5rem; }
