@@ -53,3 +53,6 @@ export const labels = {simulated:'Paiement simulé',pending:'Paiement en attente
 export function validToken(token) {
   return typeof token === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(token);
 }
+export const sampleContact = Object.freeze({
+  name:'Camille Test',email:'camille@example.com',street:'1 rue Exemple',postcode:'75001',city:'Paris'
+});

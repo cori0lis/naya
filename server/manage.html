@@ -40,8 +40,19 @@
             </select>
           </label>
         </div>
-        <p id="summary" role="status"></p>
+        <form id="lookup" role="search">
+          <label for="reference">Référence de commande</label>
+          <input type="search" id="reference" placeholder="NY-0123456789AB" autocomplete="off" maxlength="15"
+            pattern="([Nn][Yy]-)?[A-Fa-f0-9]{12}" title="Les 12 caractères de la référence, avec ou sans NY-">
+          <button class="button">Rechercher</button>
+          <button type="button" class="link" id="reset">Tout afficher</button>
+        </form>
+        <p id="summary" role="status" tabindex="-1"></p>
         <div id="list"></div>
+        <nav id="pages" aria-label="Pages de commandes" hidden>
+          <button class="link" id="prev">Page précédente</button>
+          <button class="link" id="next">Page suivante</button>
+        </nav>
       </section>
     </div>
     <noscript>Activez JavaScript pour ouvrir la page de gestion.</noscript>

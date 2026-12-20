@@ -18,6 +18,12 @@ select { padding:.65rem; margin-left:.3rem; background:var(--paper); color:inher
 .ticket strong { margin-right:.75rem }
 .ticket:hover,.stock:hover { text-decoration:underline }
 #summary { margin:1.5rem 0 .4rem }
+#lookup, #pages:not([hidden]) { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center }
+#lookup label { width:100%; margin:0 }
+#lookup input { flex:1 1 14rem; min-width:0; margin:0 }
+#lookup .button { margin:0; width:auto }
+#pages { justify-content:space-between; margin-block:1rem }
+#pages button:disabled { visibility:hidden }
 #message { color:var(--rust); font-weight:700 }
 address { padding-block:.8rem; font-style:normal }
 #cancel,#refund { color:var(--rust) }

@@ -2,8 +2,6 @@
 
 A French shop for freeze-dried cat and dog treats. The default checkout runs on your Mac. Use fictional details. It creates a test order and updates local inventory. It sends no email, charges no card and books no shipment.
 
-For a separate Shopify preview, see the [theme and product setup](docs/shopify.md).
-
 ## Try a purchase
 
 Use Node.js 22.13 or later with npm. Run these commands in the repository.
@@ -18,6 +16,14 @@ npm start
 3. Choose **Remplir avec une adresse de test**. Review the total and confirm the simulation.
 4. Use **Imprimer le récapitulatif** to save a PDF without the shipping address. Save the reference. Open **Mes commandes** in the same browser to see the status after a seller update.
 
+Use **Commander à nouveau** on a completed test order to review a combined cart. Confirm to add those items. A separate checkout is still required. If the stock changes or a second tab edits the cart, check the new summary first.
+
+## Try checkout on your phone
+
+On a trusted home Wi-Fi network, run `npm run preview:phone -- YOUR_PRIVATE_IPV4` with the Mac’s Wi-Fi address. Open the printed single-use link on the phone. Keep the link private. The preview uses plain HTTP on the local network. It stops after 30 minutes or when you press Control-C.
+
+The preview uses a fixed fictional address, simulated payments and a separate in-memory database. It cannot reach the seller controls. Closing the tab ends access to the cart and order history in that tab. Stopping the server discards all preview orders. Restart it for a fresh invitation.
+
 ## Manage orders and stock
 
 Start the seller service in a second terminal.
@@ -27,6 +33,8 @@ npm run manage
 ```
 
 Open the private link that appears in that terminal. It contains a temporary access key. Keep it private. Both services use the same local database. Use the seller view to inspect an address, update available stock, mark an order as in preparation and then mark it as sent. These actions only change the test records. You can cancel a simulated order before preparation to return the items to stock.
+
+Filter the list by status or paste the order reference with or without `NY-`. Pages show up to 25 orders each. New orders appear when you refresh or change the search. Open a row to fetch the address and complete order.
 
 At dispatch, choose a carrier and enter a test tracking number of 6 to 35 letters or digits. Leave both fields empty to ship without tracking. The buyer can read the carrier and number in **Mes commandes**. Use **Simuler un remboursement** for local orders. Confirm once more to apply it. Prepared boxes return to stock. Shipped boxes stay out of stock until you record a return manually. Stripe orders have no local refund button.
 
@@ -59,6 +67,10 @@ Forward `checkout.session.completed` and `checkout.session.expired` from the san
 
 A browser return alone cannot mark an order paid. The server checks signed events or retrieves the linked session. An uncertain request can resume from order tracking. An unlinked pending reservation expires after an hour. A linked reservation needs confirmed session expiry before stock returns. The test suite uses simulated provider responses and local signatures.
 
+## Seller benchmark
+
+Run `node test/list-benchmark.mjs` to compare serialization of the complete 10,000-order synthetic list and the first page of 25 summaries. The test verifies that the first 25 orders match. It reports local SQLite and JSON time only.
+
 ## Newsletter and tests
 
 [The newsletter preview](http://127.0.0.1:4173/lettre.html) simulates signup locally. It stays isolated from checkout. For a separate static export, verify the Sheet Monkey account, access rights and privacy text first. Set `NAYA_LETTER_URL` for that export only. Run `node server/export-letter.mjs /path/to/new-directory`. The exported form can send data.
@@ -74,4 +86,4 @@ The build compiles [the newsletter CSS](src/styles.css). Edit [shop.css](assets/
 
 ## Before selling
 
-Keep this version on loopback. Confirm current ingredients, weights, images, stock, prices, delivery terms, tax handling, seller details, returns and privacy information. Replace the local seller key with authenticated staff accounts for a hosted deployment. Plan data retention and test restoration. Add production payment configuration, receipts, refunds, shipping and monitoring. Verify a complete sandbox purchase and cancellation with the provider before enabling real payments.
+Keep the persistent shop on loopback. Confirm current ingredients, weights, images, stock, prices, delivery terms, tax handling, seller details, returns and privacy information. Replace the local seller key with authenticated staff accounts for a hosted deployment. Plan data retention and test restoration. Add production payment configuration, receipts, refunds, shipping and monitoring. Verify a complete sandbox purchase and cancellation with the provider before enabling real payments.

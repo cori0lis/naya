@@ -1,15 +1,18 @@
-import { byId, quote, maximum, money, delivery, labels, validToken } from './catalog.mjs';
+import { byId, quote, maximum, money, delivery, labels, validToken, sampleContact } from './catalog.mjs';
 import { quantity, totals, line, icon, showParcel } from './view.mjs';
 
 const $ = selector => document.querySelector(selector);
 const drawer = $('#drawer'), panel = $('#panel'), title = $('#modal-title');
 const storageKey = 'naya-test-v1';
+const preview = document.body.hasAttribute('data-preview');
+const storage = () => preview ? sessionStorage : localStorage;
+let previewToken;
 const initial = () => ({cart:[], orders:[], attempt:null});
 function load(fallback = initial()) {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    const saved = JSON.parse(storage().getItem(storageKey));
     const cart = quote(saved?.cart) ? saved.cart.map(({id, quantity}) => ({id, quantity})) : [];
-    const orders = Array.isArray(saved?.orders) ? saved.orders.filter(validToken).slice(0,20) : [];
+    const orders = Array.isArray(saved?.orders) ? [...new Set(saved.orders.filter(validToken))].slice(0,20) : [];
     const attempt = orders.includes(saved?.attempt) ? saved.attempt : null;
     return {cart, orders, attempt};
   } catch {}
@@ -29,7 +32,7 @@ function refresh() {
   }
 }
 function save() {
-  try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {}
+  try { storage().setItem(storageKey,JSON.stringify(state)); } catch {}
   refresh();
 }
 async function request(path, data) {
@@ -45,6 +48,7 @@ async function updateStock() {
   stock = data.stock;
   stripe = data.stripe;
   refresh();
+  return data.previewToken;
 }
 refresh();
 updateStock().catch(()=>{});
@@ -117,7 +121,7 @@ function shipping() {
     for (const [k,v] of Object.entries(values)) form.elements.namedItem(k).value = v;
   };
   fill(contact);
-  $('#sample').onclick = () => fill({name:'Camille Test',email:'camille@example.com',street:'1 rue Exemple',postcode:'75001',city:'Paris'});
+  $('#sample').onclick = () => fill(sampleContact);
   form.onsubmit = e => {
     e.preventDefault();
     contact = Object.fromEntries(new FormData(form));
@@ -133,6 +137,7 @@ function review() {
     <button class="back link" data-cart>Modifier mon panier</button>`);
   $('#address').textContent = [contact.name,contact.street,contact.postcode,contact.city,contact.email].join(' · ');
   $('#edit').onclick = shipping;
+  if (preview) $('#edit').remove();
   $('#place').onclick = place;
 }
 function pending(token) {
@@ -155,14 +160,14 @@ function place(event) {
 }
 async function submitOrder() {
   if (state.attempt) return track(state.attempt);
-  const token = crypto.randomUUID();
+  const token = preview ? previewToken : crypto.randomUUID();
   pending(token);
   if (load().attempt !== token) {
     resetAttempt(token);
     return error('Activez le stockage local pour conserver le suivi avant de commander.');
   }
   const lines = state.cart;
-  await track(token, 'checkout', { lines, contact, expectedTotal:quote(lines).total });
+  await track(token, 'checkout', { lines, contact:preview ? undefined : contact, expectedTotal:quote(lines).total });
 }
 async function track(token, path='status', data={}) {
   if (busy) return;
@@ -193,16 +198,19 @@ async function track(token, path='status', data={}) {
 }
 function showOrder(token, result) {
   const waiting = result.state === 'pending';
+  const repeat = !state.attempt && ['simulated','paid','preparing','sent'].includes(result.state);
   present('Ma commande', `<p class="hint">Mode test · Aucun débit ni envoi.</p>
     <p class="status">${waiting || result.state === 'cancelled' ? '' : icon('check')}${labels[result.state]}</p>
     <p>${result.reference} · ${new Date(result.created).toLocaleDateString('fr-FR')}</p>
     <p class="parcel" hidden></p>
     ${list(result.lines)}${totals(result)}
     ${waiting ? '<button class="button" id="resume">Reprendre le paiement test</button><button class="link back" id="cancel-test">Annuler le paiement test</button>' : '<button class="button" data-close>Fermer le suivi</button>'}
+    ${repeat ? '<button class="link back" id="repeat">Commander à nouveau</button>' : ''}
     <button class="link back" id="print-order">Imprimer le récapitulatif</button>
     <button class="link back" id="retry">Actualiser le suivi</button>
     <button class="link back" data-history>Mes commandes</button>`);
   $('#retry').onclick = () => track(token);
+  if (repeat) $('#repeat').onclick = event => reorder(event.currentTarget,result.lines);
   showParcel($('.parcel'),result.parcel);
   $('#print-order').onclick = () => window.print();
   if (waiting) {
@@ -210,19 +218,60 @@ function showOrder(token, result) {
     $('#cancel-test').onclick = () => track(token,'cancel');
   }
 }
+async function reorder(button, lines) {
+  if (!reconcileCart() || state.attempt) return;
+  button.disabled = true;
+  try {
+    await updateStock();
+    if (!drawer.open || !button.isConnected || !reconcileCart()) return;
+    const combined = new Map(state.cart.map(l => [l.id,l.quantity]));
+    for (const {id,quantity} of lines) combined.set(id,(combined.get(id) ?? 0)+quantity);
+    const proposed = Array.from(combined,([id,quantity]) => ({id,quantity}));
+    const prices = quote(proposed);
+    const over = proposed.find(l => l.quantity > limit(l.id));
+    if (!prices || over) return error('Quantité indisponible pour cette commande. Votre panier reste inchangé.');
+    present('Vérifier le panier', `<p class="hint">Ce panier inclut vos articles actuels aux prix du jour. Aucun paiement à cette étape.</p>
+      ${list(proposed)}${totals(prices)}
+      <button class="button" id="confirm-repeat">Ajouter au panier</button>
+      <button class="link back" data-history>Retour à mes commandes</button>`);
+    $('#confirm-repeat').onclick = async event => {
+      const confirm = event.currentTarget;
+      if (!reconcileCart()) return;
+      confirm.disabled = true;
+      try {
+        await updateStock();
+        if (!drawer.open || !confirm.isConnected || !reconcileCart()) return;
+        if (proposed.some(l => l.quantity > limit(l.id)))
+          return error('Le stock a changé. Votre panier reste inchangé.');
+        state.cart = proposed;
+        save();
+        cart('Articles ajoutés. Vérifiez le panier avant de commander.');
+      } catch { if (drawer.open && confirm.isConnected) error('Stock indisponible. Réessayez plus tard.'); }
+      finally { confirm.disabled = false; }
+    };
+  } catch { if (drawer.open && button.isConnected) error('Stock indisponible. Réessayez plus tard.'); }
+  finally { button.disabled = false; }
+}
 function orders() {
   present('Mes commandes',state.orders.length ?
     '<p class="hint">Commandes de test sur cet appareil, de la plus récente à la plus ancienne.</p>' : '<p>Aucune commande sur cet appareil.</p>');
-  for (const [i,token] of state.orders.entries()) {
+  const buttons = state.orders.map((token,i) => {
     const button = document.createElement('button');
     button.className = 'history';
     button.textContent = (token === state.attempt ? 'Vérifier la dernière tentative' : 'Commande ' + (state.orders.length-i)) + ' →';
     button.onclick = () => track(token);
     panel.append(button);
-    request('status',{token}).then(r => {
-      button.textContent = r.reference + ' · ' + labels[r.state] + ' · ' + money(r.total) + ' →';
-    }).catch(()=>{});
-  }
+    return button;
+  });
+  if (!buttons.length) return;
+  request('history',{tokens:state.orders}).then(rows => {
+    rows.forEach((r,i) => {
+      if (r) buttons[i].textContent = r.reference + ' · ' + new Date(r.created).toLocaleDateString('fr-FR') +
+        ' · ' + labels[r.state] + ' · ' + money(r.total) + ' →';
+    });
+  }).catch(() => {
+    if (buttons[0].isConnected && drawer.open) error('Ouvrez une commande pour actualiser son suivi.');
+  });
 }
 
 function menu(open) {
@@ -271,9 +320,15 @@ document.addEventListener('click', async event => {
   if (b.id === 'next') {
     if (state.attempt) return track(state.attempt);
     try {
-      await updateStock();
+      const token = await updateStock();
       if (!drawer.open || !b.isConnected) return;
       if (state.cart.some(l=>l.quantity>limit(l.id))) return cart();
+      if (preview) {
+        if (!validToken(token)) throw new Error();
+        previewToken = token;
+        contact = sampleContact;
+        return review();
+      }
       shipping();
     } catch { error('Boutique indisponible. Relancez le serveur pour continuer.'); }
   }

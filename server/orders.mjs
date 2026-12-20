@@ -7,9 +7,8 @@ try {
     ({ reference, state, provider, cents: total, date: new Date(created).toISOString() })));
   else if (action === 'stock') console.table(store.stock());
   else if (action === 'show') {
-    const order = store.list().find(o => o.reference === ref);
-    if (!order) throw Error('Commande inconnue.');
-    console.log(order, store.address(ref));
+    const {order,address} = store.detail(ref);
+    console.log(order, address);
   } else if (action === 'restock') {
     store.restock(ref, Number(count));
     console.table(store.stock());

@@ -61,6 +61,8 @@ export function openStore(file) {
     ) STRICT;`);
     if (!db.prepare('PRAGMA table_info(orders)').all().some(column => column.name === 'parcel'))
       db.exec('ALTER TABLE orders ADD COLUMN parcel TEXT');
+    db.exec(`CREATE INDEX IF NOT EXISTS orders_by_time ON orders(created DESC, ref DESC);
+      CREATE INDEX IF NOT EXISTS orders_by_state ON orders(state, created DESC, ref DESC);`);
     for (const p of products) db.prepare('INSERT OR IGNORE INTO inventory VALUES (?, ?)').run(p.id, 40);
     return createOutbox(db);
   }
@@ -130,10 +132,12 @@ export function openStore(file) {
       AND session IS NULL AND created<=?`).all(now - 3600000);
     for (const row of rows) cancelUnlinked(row.token);
   }
-  function transition(ref, state, session = null, parcel = null) {
+  function transition(ref, state, session = null, parcel = null, expectedState = undefined) {
     return atomic(() => {
       const row = db.prepare('SELECT * FROM orders WHERE ref=?').get(ref);
       if (!row) throw new ShopError('Commande inconnue.', 404);
+      if (expectedState !== undefined && expectedState !== row.state)
+        throw new ShopError('La commande a changé. Fermez la fiche et actualisez la liste.',409);
       if (parcel !== null && state !== 'sent') throw new ShopError('Suivi réservé aux expéditions.');
       if (session) {
         const amount = JSON.parse(row.totals).total;
@@ -158,8 +162,53 @@ export function openStore(file) {
       return receipt(lookup(row.token));
     });
   }
+  const summary = "ref AS reference, created, state, json_extract(totals, '$.total') AS total";
+  function history(tokens) {
+    if (!Array.isArray(tokens) || !tokens.length || tokens.length > 20 ||
+        !tokens.every(validToken) || new Set(tokens).size !== tokens.length)
+      throw new ShopError('Suivis incorrects.');
+    const read = db.prepare('SELECT ' + summary + ' FROM orders WHERE token=?');
+    return tokens.map(token => read.get(token) ?? null);
+  }
+  function page(query = {}) {
+    if (!query || typeof query !== 'object' || Array.isArray(query)) throw new ShopError('Filtres incorrects.');
+    const {filter='', search='', cursor=null, snapshot=null} = query;
+    if ((snapshot !== null && (!Number.isSafeInteger(snapshot) || snapshot < 0)) ||
+        !['','ready','preparing','sent','cancelled','refunded','pending'].includes(filter) ||
+        typeof search !== 'string' || (search && !/^(?:NY-)?[0-9A-F]{12}$/i.test(search)) ||
+        (cursor !== null && (!Number.isSafeInteger(cursor?.created) || typeof cursor.ref !== 'string' ||
+          !/^NY-[A-F0-9]{12}$/.test(cursor.ref)))) throw new ShopError('Filtres incorrects.');
+    // Orders are never deleted. Keep later inserts out of this traversal even
+    // when an order shares a timestamp with the first page. States stay live.
+    const ceiling = snapshot ?? db.prepare('SELECT coalesce(max(rowid),0) AS id FROM orders').get().id;
+    const conditions = ['rowid<=?'], args = [ceiling];
+    if (search) {
+      conditions.push('ref=?');
+      args.push('NY-' + search.slice(-12).toUpperCase());
+    }
+    if (cursor) {
+      conditions.push('(created,ref)<(?,?)');
+      args.push(cursor.created,cursor.ref);
+    }
+    if (filter) conditions.push('state=?');
+    const where = ' WHERE ' + conditions.join(' AND ');
+    const sql = 'SELECT ' + summary + ' FROM orders' + where + ' ORDER BY created DESC,ref DESC LIMIT 26';
+    const statement = db.prepare(sql);
+    // Merge the two bounded index ranges. No sort over the entire order history.
+    const rows = filter === 'ready' ?
+      ['simulated','paid'].flatMap(state => statement.all(...args,state))
+        .sort((a,b) => b.created-a.created || (a.reference < b.reference ? 1 : -1)) :
+      statement.all(...args,...(filter ? [filter] : []));
+    const orders = rows.slice(0,25), last = orders.at(-1);
+    return {orders, snapshot:ceiling, next: rows.length > 25 ? {created:last.created,ref:last.reference} : null};
+  }
+  function detail(reference) {
+    const row = db.prepare('SELECT * FROM orders WHERE ref=?').get(reference);
+    if (!row) throw new ShopError('Commande inconnue.',404);
+    return {order:receipt(row),address:JSON.parse(row.destination)};
+  }
   return {
-    reserve, lookup, transition, setSession, cancelUnlinked, releaseStale,
+    reserve, lookup, transition, setSession, cancelUnlinked, releaseStale, history, page, detail,
     mail: {status:mail.status, processBatch:mail.processBatch},
     stock: () => Object.fromEntries(db.prepare('SELECT * FROM inventory').all().map(row => [row.id, row.stock])),
     list: () => db.prepare('SELECT * FROM orders ORDER BY created DESC').all().map(receipt),

@@ -1,7 +1,0 @@
-{% if settings.orders_open != true %}<p class="closed">Les commandes en ligne sont fermées.</p>{% endif %}
-<div class="products">
-  {% for recipe in recipes %}
-    {% render 'card', recipe: recipe %}
-  {% endfor %}
-</div>
-<p class="no-recipes">Nos recettes seront bientôt disponibles.</p>
