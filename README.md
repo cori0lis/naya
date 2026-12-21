@@ -59,6 +59,24 @@ The four recipes match the photographed range. The liver and gizzard pages link 
 
 Edit [the catalogue](assets/js/catalog.mjs) to set prices and shipping in euro cents. The example uses metropolitan France, €4.90 shipping and free delivery from €39. The postcode check validates the format only. Each new database starts with 40 boxes of each recipe. A cart can contain up to 20 of each. The server recalculates the total and reserves all items in one transaction.
 
+## Explain the design
+
+**Two shoppers each order one box of A and one of B. There are 40 boxes of A and one of B.**
+Both checkouts start together and reserve A first. How many boxes of A should remain?
+What would happen if the shop saved each line separately?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Expect 39 boxes of A and no B. In [`reserve()`](server/store.mjs), `atomic()` starts a SQLite transaction before updating stock.
+Only one checkout can take the last B. The other gets HTTP 409 and rolls back its change to A.
+Committing each line separately would leave only 38 boxes of A for a single successful order.
+
+Run `node --test --test-name-pattern="two buyers" test/store.test.mjs`.
+The [test](test/store.test.mjs) also cancels the winning order and checks that both stock counts return to their starting values.
+
+</details>
+
 ## Optional Stripe sandbox
 
 The default simulation needs no credentials. For a separate sandbox test, set `NAYA_PAYMENT=stripe-test`, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in the server environment. Use a test key and the signing secret from the matching listener. Keep them out of source control. The server rejects live keys.
